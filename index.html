@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andhra Food — Bangalore's Best Andhra Restaurants</title>
+  <meta name="description" content="Order authentic Andhra food from Bangalore's top restaurants — Nagarjuna, Meghana Foods, Bheema's, Nandhini Deluxe, Andhra Kafe. Fast delivery, real flavours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════ TOKENS ═══════════════ */
+:root {
+  --ink:       #1e0a08;
+  --burgundy:  #8b1000;
+  --gold:      #c8960c;
+  --canvas:    #f5ede0;
+  --linen:     #fffaf2;
+  --mist:      #e8ddd0;
+  --white:     #ffffff;
+  --green:     #1a6b1a;
+  --serif-h:   'Cormorant Garamond', Georgia, serif;
+  --serif-b:   'Lora', Georgia, serif;
+  --trans:     0.22s ease;
+}
+
+/* ═══════════════ RESET ═══════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink);font-family:var(--serif-b);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:var(--serif-b);border:none}
+
+/* ═══════════════ LAYOUT ═══════════════ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ═══════════════ HEADER ═══════════════ */
+.hdr{position:sticky;top:0;z-index:800;background:var(--ink);border-bottom:2px solid var(--burgundy)}
+.hdr-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;max-width:1180px;margin:0 auto}
+.logo-text{font-family:var(--serif-h);font-size:26px;font-weight:300;color:var(--canvas);letter-spacing:-.02em;cursor:pointer}
+.logo-text span{color:var(--gold);font-style:italic}
+.hdr-nav{display:flex;align-items:center;gap:20px}
+.hdr-link{color:rgba(255,255,255,.75);font-size:15px;border-bottom:1px solid transparent;transition:color var(--trans),border-color var(--trans)}
+.hdr-link:hover{color:var(--white);border-color:var(--white)}
+.cart-btn{display:flex;align-items:center;gap:8px;background:var(--burgundy);color:var(--white);padding:9px 20px;font-size:15px;font-weight:500;border-radius:0;transition:background var(--trans)}
+.cart-btn:hover{background:#a81400}
+.cart-count{background:var(--gold);color:var(--ink);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:transform .3s ease}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0d0302}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(30,10,8,.82) 0%,rgba(30,10,8,.45) 100%)}
+.hero-content{position:relative;z-index:4;text-align:center;padding:80px 24px}
+.hero-title{font-family:var(--serif-h);font-size:clamp(56px,10vw,120px);font-weight:300;line-height:.95;letter-spacing:-.03em;color:#f5ede0;margin-bottom:18px}
+.hero-title span{color:var(--gold)}
+.hero-sub{color:rgba(255,255,255,.85);font-size:18px;max-width:520px;margin:0 auto 36px;font-weight:400}
+.hero-cta{display:inline-block;background:var(--burgundy);color:var(--white);padding:14px 36px;font-size:17px;font-weight:600;letter-spacing:.01em;transition:background var(--trans)}
+.hero-cta:hover{background:#a81400}
+
+/* ═══════════════ FEATURE STRIP ═══════════════ */
+.strip{background:var(--burgundy);padding:0}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip-item{padding:22px 20px;text-align:center;border-right:1px solid rgba(255,255,255,.15)}
+.strip-item:last-child{border-right:none}
+.strip-icon{font-size:26px;display:block;margin-bottom:6px}
+.strip-item h3{font-family:var(--serif-h);font-size:17px;font-weight:400;color:#fff;margin-bottom:4px}
+.strip-item p{font-size:12px;color:rgba(255,255,255,.75)}
+
+/* ═══════════════ SECTION TITLES ═══════════════ */
+.section-head{padding:60px 0 8px}
+.section-head h2{font-family:var(--serif-h);font-size:clamp(36px,5vw,54px);font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.section-head p{font-size:16px;color:rgba(30,10,8,.65);margin-top:10px;max-width:560px}
+.divider{height:1px;background:var(--mist);margin:20px 0}
+
+/* ═══════════════ RESTAURANT BLOCKS ═══════════════ */
+.restaurant{border-top:1px solid var(--mist);transition:background var(--trans)}
+.restaurant:last-child{border-bottom:1px solid var(--mist)}
+.r-header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:28px 0;cursor:pointer}
+.r-left{display:flex;align-items:center;gap:20px}
+.r-img{width:90px;height:90px;object-fit:cover;border:1px solid var(--mist);flex-shrink:0}
+.r-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;opacity:.55;margin-bottom:3px}
+.r-name{font-family:var(--serif-h);font-size:clamp(22px,3vw,34px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.r-tag{font-size:14px;color:rgba(30,10,8,.65);margin-top:5px;max-width:480px}
+.r-rating{display:flex;align-items:center;gap:5px;margin-top:6px}
+.r-stars{color:var(--gold);font-size:13px}
+.r-rating-text{font-size:12px;opacity:.65}
+.explore-btn{background:var(--ink);color:var(--white);padding:10px 22px;font-size:13px;font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:background var(--trans)}
+.explore-btn:hover{background:var(--burgundy)}
+.explore-btn .chev{display:inline-block;transition:transform .25s ease}
+.explore-btn.open .chev{transform:rotate(180deg)}
+
+/* ═══════════════ MENU PANEL ═══════════════ */
+.menu-panel{display:none;padding-bottom:40px;animation:slideIn .28s ease-out}
+.menu-panel.open{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+.panel-top{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 22px;border-bottom:1px solid var(--mist);margin-bottom:24px}
+.panel-top h4{font-family:var(--serif-h);font-size:22px;font-weight:400}
+.panel-top span{font-size:13px;opacity:.55}
+
+.quote-line{font-family:var(--serif-h);font-style:italic;font-size:16px;border-left:3px solid var(--burgundy);padding-left:16px;margin-bottom:28px;opacity:.78;color:var(--ink)}
+
+/* ═══════════════ MENU GRID ═══════════════ */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.item-card{background:var(--linen);border:1px solid var(--mist);display:flex;flex-direction:column;overflow:hidden;transition:border-color var(--trans),transform var(--trans)}
+.item-card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.item-img{width:100%;height:170px;object-fit:cover}
+.item-body{padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.item-name{font-family:var(--serif-h);font-size:19px;font-weight:400;line-height:1.2;color:var(--ink)}
+.veg-badge,.nonveg-badge{display:inline-block;width:14px;height:14px;border:1.5px solid;border-radius:2px;flex-shrink:0;position:relative;top:2px}
+.veg-badge{border-color:var(--green)}
+.veg-badge::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:var(--green)}
+.nonveg-badge{border-color:var(--burgundy)}
+.nonveg-badge::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:var(--burgundy)}
+.item-name-row{display:flex;align-items:flex-start;gap:8px}
+.item-desc{font-size:13px;color:rgba(30,10,8,.68);line-height:1.5;flex:1}
+.item-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--mist)}
+.item-price{font-family:var(--serif-h);font-size:20px;font-weight:600;color:var(--burgundy)}
+.add-btn{background:var(--ink);color:var(--white);padding:8px 16px;font-size:13px;font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:5px;transition:background var(--trans)}
+.add-btn:hover{background:var(--burgundy)}
+.add-btn.added{background:var(--green)}
+
+/* ═══════════════ CART BACKDROP + DRAWER ═══════════════ */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:1000;display:flex;justify-content:flex-end}
+.backdrop.hidden{display:none!important}
+.drawer{width:100%;max-width:460px;height:100%;background:var(--canvas);display:flex;flex-direction:column;overflow-y:auto;box-shadow:-8px 0 40px rgba(0,0,0,.25)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:24px 24px 18px;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--canvas);z-index:5}
+.drawer-head h3{font-family:var(--serif-h);font-size:28px;font-weight:300}
+.close-btn{background:var(--ink);color:var(--white);padding:7px 16px;font-size:13px;transition:background var(--trans)}
+.close-btn:hover{background:var(--burgundy)}
+
+/* ═══════════════ CART EMPTY ═══════════════ */
+.cart-empty{padding:50px 24px;text-align:center}
+.cart-empty-icon{font-size:60px;margin-bottom:16px}
+.cart-empty h4{font-family:var(--serif-h);font-size:24px;font-weight:300;margin-bottom:8px}
+.cart-empty p{font-size:14px;opacity:.6}
+
+/* ═══════════════ CART ITEMS ═══════════════ */
+.cart-items{padding:16px 24px 0;flex:1}
+.c-item{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--mist)}
+.c-item-left{flex:1}
+.c-name{font-size:15px;font-weight:500;margin-bottom:2px;line-height:1.3}
+.c-from{font-size:12px;opacity:.55;margin-bottom:10px}
+.qty-row{display:flex;align-items:center;gap:10px}
+.qty-btn{width:30px;height:30px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;display:flex;align-items:center;justify-content:center;transition:all var(--trans)}
+.qty-btn:hover{background:var(--ink);color:var(--white)}
+.qty-num{font-size:15px;font-weight:600;min-width:22px;text-align:center}
+.c-item-right{text-align:right}
+.c-price{font-family:var(--serif-h);font-size:18px;font-weight:600;color:var(--burgundy)}
+.c-remove{background:none;border:none;font-size:11px;text-decoration:underline;color:var(--burgundy);display:block;margin-top:8px;cursor:pointer}
+
+/* ═══════════════ CART TOTALS ═══════════════ */
+.cart-totals{margin:20px 24px 0;padding-top:20px;border-top:2px solid var(--ink)}
+.t-row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px}
+.t-row.grand{font-size:20px;font-weight:600;margin-top:8px;padding-top:12px;border-top:1px solid var(--mist)}
+
+/* ═══════════════ CHECKOUT FORM ═══════════════ */
+.checkout{padding:24px 24px 40px}
+.checkout h4{font-family:var(--serif-h);font-size:22px;font-weight:400;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--mist)}
+.form-fields{display:flex;flex-direction:column;gap:16px}
+.f-group{display:flex;flex-direction:column;gap:6px}
+.f-group label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.f-group input,.f-group textarea{background:var(--linen);border:1.5px solid var(--mist);padding:11px 13px;font-family:var(--serif-b);font-size:15px;color:var(--ink);outline:none;transition:border-color var(--trans);resize:vertical}
+.f-group input:focus,.f-group textarea:focus{border-color:var(--burgundy)}
+.f-error{background:#fff0f0;border:1px solid #d9534f;color:#a00;padding:10px 14px;font-size:14px;display:none}
+.f-error.show{display:block}
+.place-btn{width:100%;background:var(--burgundy);color:var(--white);padding:16px;font-size:17px;font-weight:600;letter-spacing:.01em;margin-top:12px;transition:background var(--trans)}
+.place-btn:hover{background:#a81400}
+.place-btn:active{transform:scale(.99)}
+
+/* ═══════════════ SUCCESS SCREEN ═══════════════ */
+.success{position:fixed;inset:0;background:var(--canvas);z-index:1100;overflow-y:auto;padding:48px 0}
+.success.hidden{display:none!important}
+.success-inner{max-width:620px;margin:0 auto;padding:0 24px}
+.success-tick{width:70px;height:70px;background:var(--green);color:#fff;border-radius:50%;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.success-head{text-align:center;margin-bottom:36px}
+.success-head h2{font-family:var(--serif-h);font-size:48px;font-weight:300;margin-bottom:8px}
+.success-head p{font-size:17px;opacity:.75}
+/* Invoice */
+.invoice{background:var(--linen);border:1px solid var(--ink);padding:36px;margin-bottom:28px}
+.inv-brand{font-family:var(--serif-h);font-size:34px;font-weight:300;letter-spacing:-.02em;padding-bottom:18px;margin-bottom:18px;border-bottom:2px dashed var(--ink)}
+.inv-meta{display:flex;justify-content:space-between;font-size:13px;opacity:.6;margin-bottom:22px}
+.inv-customer{background:var(--canvas);border:1px solid var(--mist);padding:14px;margin-bottom:22px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.inv-customer strong{font-size:16px}
+.inv-table{width:100%;border-collapse:collapse;margin-bottom:22px}
+.inv-table th,.inv-table td{padding:9px 0;font-size:14px;border-bottom:1px solid var(--mist)}
+.inv-table th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;border-bottom-color:var(--ink)}
+.inv-table td:not(:first-child),.inv-table th:not(:first-child){text-align:right}
+.inv-totals{border-top:2px dashed var(--ink);padding-top:18px}
+.inv-t-row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px}
+.inv-t-row.grand{font-size:20px;font-weight:600;border-top:1px solid var(--mist);padding-top:10px;margin-top:6px}
+.inv-note{text-align:center;font-style:italic;font-size:13px;opacity:.55;margin-top:20px;padding-top:16px;border-top:1px solid var(--mist)}
+.back-btn{width:100%;background:var(--ink);color:var(--white);padding:15px;font-size:16px;font-weight:500;transition:background var(--trans)}
+.back-btn:hover{background:var(--burgundy)}
+
+/* ═══════════════ FOOTER ═══════════════ */
+.footer{background:var(--ink);color:rgba(255,255,255,.82);padding:64px 0 0;margin-top:80px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:50px}
+.footer h4{font-family:var(--serif-h);font-size:18px;font-weight:400;color:var(--gold);margin-bottom:14px}
+.footer p,.footer a{font-size:14px;line-height:1.9;opacity:.8;display:block;color:rgba(255,255,255,.75)}
+.footer a{text-decoration:underline;text-underline-offset:3px}
+.footer a:hover{opacity:1;color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;font-size:13px;opacity:.4}
+
+/* ═══════════════ UTILITY ═══════════════ */
+.hidden{display:none!important}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:680px){
+  .strip-grid{grid-template-columns:repeat(2,1fr)}
+  .r-left{flex-direction:column;align-items:flex-start}
+  .r-img{width:100%;height:160px}
+  .r-header{grid-template-columns:1fr}
+  .explore-btn{width:100%;justify-content:center}
+  .menu-grid{grid-template-columns:1fr}
+  .drawer{max-width:100%}
+  .invoice{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="hdr" id="site-header">
+  <div class="hdr-inner">
+    <div class="logo-text" id="logo-link">Andhra Food <span>Bangalore</span></div>
+    <nav class="hdr-nav">
+      <a href="#restaurants" class="hdr-link">Restaurants</a>
+      <button class="cart-btn" id="cart-open-btn">
+        🛒 Cart <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-kitchen-prep-and-cooking-41680-large.mp4" type="video/mp4">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Andhra Food <span>Bangalore</span></h1>
+    <p class="hero-sub">Five legendary Andhra kitchens. Authentic spices. Delivered to your door in 45 minutes.</p>
+    <a href="#restaurants" class="hero-cta">Order Now →</a>
+  </div>
+</section>
+
+<!-- ═══════════ FEATURE STRIP ═══════════ -->
+<section class="strip">
+  <div class="strip-grid">
+    <div class="strip-item">
+      <span class="strip-icon">🌶️</span>
+      <h3>Guntur Spices</h3>
+      <p>Sourced from Andhra heartlands</p>
+    </div>
+    <div class="strip-item">
+      <span class="strip-icon">⚡</span>
+      <h3>45 Min Delivery</h3>
+      <p>Hot to your Bangalore door</p>
+    </div>
+    <div class="strip-item">
+      <span class="strip-icon">🍃</span>
+      <h3>Eco Packed</h3>
+      <p>Insulated, zero-plastic boxes</p>
+    </div>
+    <div class="strip-item">
+      <span class="strip-icon">🏆</span>
+      <h3>5 Top Kitchens</h3>
+      <p>Bangalore's most iconic spots</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ RESTAURANTS ═══════════ -->
+<main class="wrap" id="restaurants">
+  <div class="section-head">
+    <h2>Our Curated Kitchens</h2>
+    <p>Click <strong>Explore Menu</strong> on any restaurant to see dishes and add items to your cart.</p>
+  </div>
+  <div class="divider"></div>
+
+  <div id="restaurants-container">
+    <!-- Built by JS -->
+  </div>
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>Andhra Food Co.</h4>
+      <p>80 Feet Road, Koramangala 4th Block<br>Bengaluru – 560034<br>📞 +91 80 4958 1029<br>✉ orders@andhrafood.in</p>
+    </div>
+    <div>
+      <h4>Delivery Hours</h4>
+      <p>Koramangala: 11:30 AM – 11:00 PM<br>Indiranagar: 11:30 AM – 11:30 PM<br>Church Street: 11:00 AM – 10:30 PM<br>BTM Layout: 12:00 PM – 10:30 PM</p>
+    </div>
+    <div>
+      <h4>Delivery Zones</h4>
+      <p>Koramangala · Indiranagar<br>BTM Layout · Jayanagar<br>HSR Layout · JP Nagar<br>Whitefield · Marathahalli</p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <a href="#restaurants">Browse Restaurants</a>
+      <a href="#" id="footer-cart-btn">View Your Cart</a>
+      <p style="margin-top:12px;font-size:12px;opacity:.5">Delivery within 8km radius only. Min. order ₹200.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    © 2026 Andhra Food Co. Bangalore. All rights reserved.
+  </div>
+</footer>
+
+<!-- ═══════════ CART DRAWER ═══════════ -->
+<div class="backdrop hidden" id="cart-backdrop">
+  <div class="drawer" id="cart-drawer">
+    <div class="drawer-head">
+      <h3>Your Order</h3>
+      <button class="close-btn" id="cart-close-btn">✕ Close</button>
+    </div>
+
+    <!-- Empty -->
+    <div id="cart-empty" class="cart-empty">
+      <div class="cart-empty-icon">🍽️</div>
+      <h4>Your cart is empty</h4>
+      <p>Open a restaurant menu below<br>and tap "Add to Cart" on any dish.</p>
+    </div>
+
+    <!-- Items + checkout -->
+    <div id="cart-filled" class="hidden">
+      <div id="cart-items-list" class="cart-items"></div>
+
+      <div class="cart-totals">
+        <div class="t-row"><span>Subtotal</span><span id="c-subtotal">₹0</span></div>
+        <div class="t-row"><span>Delivery Fee</span><span>₹60</span></div>
+        <div class="t-row grand"><span>Total</span><span id="c-total">₹60</span></div>
+      </div>
+
+      <div class="checkout">
+        <h4>Delivery Details</h4>
+        <div class="form-fields">
+          <div class="f-group">
+            <label for="f-name">Full Name *</label>
+            <input type="text" id="f-name" placeholder="e.g. Arjun Reddy">
+          </div>
+          <div class="f-group">
+            <label for="f-phone">Mobile Number *</label>
+            <input type="tel" id="f-phone" placeholder="10-digit mobile number">
+          </div>
+          <div class="f-group">
+            <label for="f-address">Delivery Address *</label>
+            <textarea id="f-address" rows="3" placeholder="Flat no., Street, Area, Bangalore"></textarea>
+          </div>
+          <div class="f-error" id="f-error">Please fill in all required fields correctly.</div>
+          <button class="place-btn" id="place-order-btn">Place Order →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SUCCESS ═══════════ -->
+<div class="success hidden" id="success-screen">
+  <div class="success-inner">
+    <div class="success-head">
+      <div class="success-tick">✓</div>
+      <h2>Order Confirmed!</h2>
+      <p>Your Andhra feast is being prepared. Estimated delivery: <strong>40–50 minutes</strong>.</p>
+    </div>
+    <div class="invoice">
+      <div class="inv-brand">Andhra Food Bangalore</div>
+      <div class="inv-meta">
+        <span id="inv-date"></span>
+        <span id="inv-id"></span>
+      </div>
+      <div class="inv-customer">
+        <strong id="inv-name"></strong>
+        <span id="inv-phone"></span>
+        <span id="inv-addr"></span>
+      </div>
+      <table class="inv-table">
+        <thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
+        <tbody id="inv-rows"></tbody>
+      </table>
+      <div class="inv-totals">
+        <div class="inv-t-row"><span>Subtotal</span><span id="inv-sub"></span></div>
+        <div class="inv-t-row"><span>Delivery</span><span>₹60</span></div>
+        <div class="inv-t-row grand"><span>Total Paid</span><span id="inv-grand"></span></div>
+      </div>
+      <p class="inv-note">Thank you for ordering! Packed in eco-friendly insulated boxes. Enjoy your meal! 🌶️</p>
+    </div>
+    <button class="back-btn" id="back-home-btn">← Back to Restaurants</button>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════
+//  ANDHRA FOOD APP — COMPLETE JAVASCRIPT
+// ════════════════════════════════════════
+
+// ── DATA ──────────────────────────────────────────────────────
+const RESTAURANTS = [
+  {
+    key: "nagarjuna",
+    name: "Nagarjuna",
+    label: "Koramangala · Since 1984",
+    rating: "4.7",
+    votes: "12,400+",
+    tagline: "The gold standard for traditional Andhra Bhojanam — banana leaf, unlimited ghee & gongura pickle.",
+    img: "images/nagarjuna_bhojanam.png",
+    quote: "\"To eat on a banana leaf is to participate in an ancient ritual where ghee is the final blessing.\"",
+    menu: [
+      { id:"nj1", name:"Andhra Veg Bhojanam (Unlimited)", price:280, veg:true,  desc:"Unlimited meal on banana leaf — rice, pappu, gongura pickle, rasam, sambar, papadum & buttermilk.", img:"images/nagarjuna_bhojanam.png" },
+      { id:"nj2", name:"Ghee Chilli Chicken",             price:360, veg:false, desc:"Tender chicken sautéed in pure cow ghee with slit green chillies — a signature Andhra classic.", img:"images/nandhini_chilli.png" },
+      { id:"nj3", name:"Andhra Mutton Pepper Fry",        price:420, veg:false, desc:"Slow-cooked dry mutton with freshly crushed black pepper, garlic, and curry leaves.", img:"images/bheemas_guntur.png" },
+      { id:"nj4", name:"Pappu Ghee Bowl",                 price:160, veg:true,  desc:"Creamy mashed yellow lentils with a generous ladle of golden cow ghee — the soul of Andhra meals.", img:"images/nagarjuna_bhojanam.png" },
+      { id:"nj5", name:"Vanjaram Fish Fry",               price:380, veg:false, desc:"Seer fish marinated in Andhra red chilli paste and pan-fried to a crispy, aromatic perfection.", img:"images/bheemas_guntur.png" },
+      { id:"nj6", name:"Chicken Sholay Kebab",            price:340, veg:false, desc:"Boneless chicken tossed in a fiery green spice blend, fresh curry leaves & caramelised onions.", img:"images/nandhini_chilli.png" }
+    ]
+  },
+  {
+    key: "meghana",
+    name: "Meghana Foods",
+    label: "Residency Road · Cult Biryani Spot",
+    rating: "4.8",
+    votes: "28,600+",
+    tagline: "Bangalore's most beloved biryani destination — fiery, layered dum biryani that's always worth the queue.",
+    img: "images/meghana_biryani.png",
+    quote: "\"The steam from a dum pot carries the spirit of a city that sleeps but always eats.\"",
+    menu: [
+      { id:"mf1", name:"Meghana Special Boneless Chicken Biryani", price:350, veg:false, desc:"Secret-spiced basmati with a thick layer of spicy boneless chicken in a rich Andhra gravy.", img:"images/meghana_biryani.png" },
+      { id:"mf2", name:"Classic Chicken Dum Biryani",              price:320, veg:false, desc:"Bone-in chicken slow-cooked in aromatic long-grain rice — authentic Andhra dum style.", img:"images/meghana_biryani.png" },
+      { id:"mf3", name:"Mutton Dum Biryani",                       price:390, veg:false, desc:"Tender mutton pieces layered in spiced basmati rice, slow-cooked in a sealed pot.", img:"images/meghana_biryani.png" },
+      { id:"mf4", name:"Chicken 65",                               price:290, veg:false, desc:"Crispy deep-fried spicy chicken starter — the iconic Andhra crowd favourite.", img:"images/nandhini_chilli.png" },
+      { id:"mf5", name:"Veg Paneer Biryani",                       price:270, veg:true,  desc:"Fragrant layered rice with paneer cubes in a fiery spiced yogurt marinade.", img:"images/meghana_biryani.png" },
+      { id:"mf6", name:"Mutton Pepper Fry",                        price:380, veg:false, desc:"Dry mutton in a black pepper-heavy spice paste with roasted coriander and cumin.", img:"images/bheemas_guntur.png" }
+    ]
+  },
+  {
+    key: "bheemas",
+    name: "Bheema's",
+    label: "Church Street · Nellore Recipes",
+    rating: "4.5",
+    votes: "8,200+",
+    tagline: "Church Street's iconic spice house — pure Nellore recipes, stone-ground masalas, zero shortcuts.",
+    img: "images/bheemas_guntur.png",
+    quote: "\"We do not temper our Guntur chillies. If your brow does not sweat, we have failed our ancestors.\"",
+    menu: [
+      { id:"bh1", name:"Guntur Chicken Fry",              price:330, veg:false, desc:"Dry-roasted chicken with crushed Guntur red chillies, caramelised onions, and curry leaves.", img:"images/bheemas_guntur.png" },
+      { id:"bh2", name:"Nellore Mutton Biryani",          price:400, veg:false, desc:"Short-grain aromatic rice with marinated mutton and a coarse green chilli paste — pure Nellore.", img:"images/meghana_biryani.png" },
+      { id:"bh3", name:"Andhra Pappu Rice Pack",          price:210, veg:true,  desc:"Steamed rice with spicy tomato pappu, avakaya pickle, and pure ghee — separately packed fresh.", img:"images/nagarjuna_bhojanam.png" },
+      { id:"bh4", name:"Mutton Pepper Fry (Bheema's)",   price:420, veg:false, desc:"Mutton chunks fried dry with black pepper, cumin, curry leaves and roasted cashews.", img:"images/bheemas_guntur.png" },
+      { id:"bh5", name:"Chilli Paneer Andhra Style",      price:260, veg:true,  desc:"Cottage cheese sautéed with green chillies, curry leaves, and a tangy yogurt finish.", img:"images/kafe_pesarattu.png" },
+      { id:"bh6", name:"Pesarattu Combo",                 price:180, veg:true,  desc:"Green mung dal crepe with upma stuffing, allam pachadi and coconut chutney on the side.", img:"images/kafe_pesarattu.png" }
+    ]
+  },
+  {
+    key: "nandhini",
+    name: "Nandhini Deluxe",
+    label: "Multiple Branches · Bangalore Icon",
+    rating: "4.6",
+    votes: "31,000+",
+    tagline: "A Bangalore household name since the 1980s — green chilli chicken, banana leaf thalis & clay-pot biryani.",
+    img: "images/nandhini_chilli.png",
+    quote: "\"A true green chilli chicken must strike like lightning, leaving only the fragrance of roasted garlic.\"",
+    menu: [
+      { id:"nd1", name:"Nandhini Green Chilli Chicken",   price:310, veg:false, desc:"Juicy chicken in a fiery green chilli, garlic, and curry leaf blend — the house signature.", img:"images/nandhini_chilli.png" },
+      { id:"nd2", name:"Mutton Dum Biryani (Clay Pot)",   price:380, veg:false, desc:"Richly spiced rice layered with tender mutton, slow-cooked in sealed clay pots.", img:"images/meghana_biryani.png" },
+      { id:"nd3", name:"Banana Leaf Chicken Thali",       price:299, veg:false, desc:"Full banana leaf — chicken curry, rice, dal, rasam, gongura pickle & papadum.", img:"images/nagarjuna_bhojanam.png" },
+      { id:"nd4", name:"Andhra Fish Fry",                 price:350, veg:false, desc:"Fish fillets in a traditional dry rub of Guntur red chilli, turmeric & lime.", img:"images/bheemas_guntur.png" },
+      { id:"nd5", name:"Tomato Pappu Bowl",               price:180, veg:true,  desc:"Tangy split yellow lentils with fresh tomatoes, red chillies and mustard seeds.", img:"images/kafe_pesarattu.png" },
+      { id:"nd6", name:"Egg Masala Curry + Rice",         price:240, veg:false, desc:"Boiled eggs in a spiced onion-tomato Andhra gravy, served with steamed rice.", img:"images/nandhini_chilli.png" }
+    ]
+  },
+  {
+    key: "kafe",
+    name: "Andhra Kafe",
+    label: "Indiranagar · Breakfast Specialist",
+    rating: "4.4",
+    votes: "5,800+",
+    tagline: "The Rayalaseema breakfast specialist — stone-ground mung dal Pesarattu, ginger pachadi & upma.",
+    img: "images/kafe_pesarattu.png",
+    quote: "\"The Pesarattu is not a simple crepe; it is a canvas for ginger pachadi and hot semolina upma.\"",
+    menu: [
+      { id:"ak1", name:"MLA Pesarattu Upma",              price:180, veg:true, desc:"Green mung dal crepe stuffed with semolina upma, served with allam pachadi and coconut chutney.", img:"images/kafe_pesarattu.png" },
+      { id:"ak2", name:"Plain Pesarattu (2 pcs)",         price:130, veg:true, desc:"Crisp thin green gram crepe with fresh coconut chutney and sambar.", img:"images/kafe_pesarattu.png" },
+      { id:"ak3", name:"Guntur Podi Idli",                price:140, veg:true, desc:"Mini idlis tossed in generous Guntur lentil gunpowder and hot ghee.", img:"images/kafe_pesarattu.png" },
+      { id:"ak4", name:"Ragi Sangati + Sherva",           price:220, veg:true, desc:"Finger millet and rice balls with spicy Andhra tomato sherva and fresh ghee.", img:"images/kafe_pesarattu.png" },
+      { id:"ak5", name:"Andhra Breakfast Combo",          price:260, veg:true, desc:"Pesarattu + Podi Idli + Ginger Chutney + Sambar — the complete Andhra morning spread.", img:"images/kafe_pesarattu.png" },
+      { id:"ak6", name:"Sakinalu (Sesame Rice Rings)",    price:120, veg:true, desc:"Traditional Andhra sesame rice rings — crispy, aromatic, made fresh every morning.", img:"images/kafe_pesarattu.png" }
+    ]
+  }
+];
+
+// ── CART STATE ─────────────────────────────────────────────────
+let cart = [];
+const DELIVERY = 60;
+
+const g = id => document.getElementById(id);
+
+// ── BUILD RESTAURANTS ──────────────────────────────────────────
+function buildRestaurants() {
+  const container = g('restaurants-container');
+  container.innerHTML = '';
+
+  RESTAURANTS.forEach(r => {
+    // Stars
+    const stars = '★'.repeat(Math.round(parseFloat(r.rating))) + '☆'.repeat(5 - Math.round(parseFloat(r.rating)));
+
+    const block = document.createElement('div');
+    block.className = 'restaurant';
+    block.id = 'block-' + r.key;
+    container.appendChild(block);
+
+    // Header row
+    const hdr = document.createElement('div');
+    hdr.className = 'r-header';
+    hdr.innerHTML = `
+      <div class="r-left">
+        <img src="${r.img}" alt="${r.name}" class="r-img" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22><rect fill=%22%23e8ddd0%22 width=%2290%22 height=%2290%22/><text x=%2250%%22 y=%2255%%22 text-anchor=%22middle%22 font-size=%2228%22>🍽</text></svg>'">
+        <div class="r-info">
+          <div class="r-label">${r.label}</div>
+          <div class="r-name">${r.name}</div>
+          <div class="r-tag">${r.tagline}</div>
+          <div class="r-rating">
+            <span class="r-stars">${stars}</span>
+            <span class="r-rating-text">${r.rating} (${r.votes} ratings)</span>
+          </div>
+        </div>
+      </div>
+      <button class="explore-btn" id="btn-${r.key}">
+        Explore Menu <span class="chev">▾</span>
+      </button>
+    `;
+    block.appendChild(hdr);
+
+    // Menu panel
+    const panel = document.createElement('div');
+    panel.className = 'menu-panel';
+    panel.id = 'panel-' + r.key;
+    panel.innerHTML = `
+      <div class="panel-top">
+        <h4>${r.name} — Full Menu</h4>
+        <span>${r.menu.length} dishes</span>
+      </div>
+      <div class="quote-line">${r.quote}</div>
+      <div class="menu-grid" id="grid-${r.key}"></div>
+    `;
+    block.appendChild(panel);
+
+    // Fill item cards
+    const grid = panel.querySelector('#grid-' + r.key);
+    r.menu.forEach(item => {
+      const badge = item.veg
+        ? '<div class="veg-badge" title="Vegetarian"></div>'
+        : '<div class="nonveg-badge" title="Non-Vegetarian"></div>';
+
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.id = 'card-' + item.id;
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" class="item-img" onerror="this.style.display='none'">
+        <div class="item-body">
+          <div class="item-name-row">${badge}<div class="item-name">${item.name}</div></div>
+          <div class="item-desc">${item.desc}</div>
+          <div class="item-foot">
+            <div class="item-price">₹${item.price}</div>
+            <button class="add-btn" data-id="${item.id}" data-rkey="${r.key}">
+              + Add
+            </button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Toggle on header / button click
+    hdr.addEventListener('click', e => {
+      if (e.target.closest('.add-btn')) return;
+      togglePanel(r.key);
+    });
+  });
+
+  // Single delegated listener for ALL add buttons
+  container.addEventListener('click', e => {
+    const btn = e.target.closest('.add-btn');
+    if (!btn) return;
+    const { id, rkey } = btn.dataset;
+    const restaurant = RESTAURANTS.find(r => r.key === rkey);
+    if (!restaurant) return;
+    const item = restaurant.menu.find(m => m.id === id);
+    if (!item) return;
+    addToCart(item, restaurant.name);
+    flashBtn(btn);
+  });
+}
+
+function togglePanel(key) {
+  const panel = g('panel-' + key);
+  const btn   = g('btn-' + key);
+  const isOpen = panel.classList.contains('open');
+
+  // Close all
+  document.querySelectorAll('.menu-panel.open').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.explore-btn.open').forEach(b => b.classList.remove('open'));
+
+  if (!isOpen) {
+    panel.classList.add('open');
+    btn.classList.add('open');
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+  }
+}
+
+function flashBtn(btn) {
+  btn.textContent = '✓ Added!';
+  btn.classList.add('added');
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '+ Add';
+    btn.classList.remove('added');
+    btn.disabled = false;
+  }, 1100);
+}
+
+// ── CART ───────────────────────────────────────────────────────
+function addToCart(item, restaurantName) {
+  const ex = cart.find(i => i.id === item.id);
+  if (ex) { ex.qty++; }
+  else { cart.push({ id: item.id, name: item.name, price: item.price, restaurant: restaurantName, qty: 1 }); }
+  refreshCartUI();
+  // Bounce badge
+  const c = g('cart-count');
+  c.style.transform = 'scale(1.7)';
+  setTimeout(() => c.style.transform = 'scale(1)', 280);
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  refreshCartUI();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  refreshCartUI();
+}
+
+function getSubtotal() { return cart.reduce((s, i) => s + i.price * i.qty, 0); }
+function getCount()    { return cart.reduce((s, i) => s + i.qty, 0); }
+
+function refreshCartUI() {
+  const count = getCount();
+  const sub   = getSubtotal();
+  const total = sub + (count > 0 ? DELIVERY : 0);
+
+  // Badge
+  g('cart-count').textContent = count;
+
+  // Show/hide states
+  if (count === 0) {
+    g('cart-empty').classList.remove('hidden');
+    g('cart-filled').classList.add('hidden');
+  } else {
+    g('cart-empty').classList.add('hidden');
+    g('cart-filled').classList.remove('hidden');
+  }
+
+  // Items list
+  const list = g('cart-items-list');
+  list.innerHTML = '';
+  cart.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'c-item';
+    d.innerHTML = `
+      <div class="c-item-left">
+        <div class="c-name">${item.name}</div>
+        <div class="c-from">from ${item.restaurant}</div>
+        <div class="qty-row">
+          <button class="qty-btn" data-action="dec" data-id="${item.id}">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+        </div>
+      </div>
+      <div class="c-item-right">
+        <div class="c-price">₹${item.price * item.qty}</div>
+        <button class="c-remove" data-id="${item.id}">Remove</button>
+      </div>
+    `;
+    list.appendChild(d);
+  });
+
+  list.onclick = e => {
+    const qb = e.target.closest('.qty-btn');
+    const rb = e.target.closest('.c-remove');
+    if (qb) changeQty(qb.dataset.id, qb.dataset.action === 'inc' ? 1 : -1);
+    if (rb) removeFromCart(rb.dataset.id);
+  };
+
+  // Totals
+  g('c-subtotal').textContent = '₹' + sub;
+  g('c-total').textContent    = '₹' + total;
+}
+
+// ── DRAWER ─────────────────────────────────────────────────────
+function openCart() {
+  refreshCartUI();
+  g('cart-backdrop').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  g('cart-backdrop').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+// ── CHECKOUT ───────────────────────────────────────────────────
+function placeOrder() {
+  const err = g('f-error');
+  err.classList.remove('show');
+
+  const name  = g('f-name').value.trim();
+  const phone = g('f-phone').value.trim();
+  const addr  = g('f-address').value.trim();
+
+  if (!name) {
+    err.textContent = '⚠ Please enter your full name.';
+    err.classList.add('show'); return;
+  }
+  if (!/^[6-9][0-9]{9}$/.test(phone)) {
+    err.textContent = '⚠ Please enter a valid 10-digit Indian mobile number.';
+    err.classList.add('show'); return;
+  }
+  if (!addr) {
+    err.textContent = '⚠ Please enter your delivery address.';
+    err.classList.add('show'); return;
+  }
+  if (cart.length === 0) {
+    err.textContent = '⚠ Your cart is empty! Add dishes first.';
+    err.classList.add('show'); return;
+  }
+
+  // Build invoice
+  const sub   = getSubtotal();
+  const total = sub + DELIVERY;
+  const now   = new Date();
+  const date  = now.toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
+  const time  = now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+  const oid   = '#AND-' + (Math.random() * 90000 + 10000 | 0);
+
+  g('inv-date').textContent  = date + ', ' + time;
+  g('inv-id').textContent    = 'Order ' + oid;
+  g('inv-name').textContent  = name;
+  g('inv-phone').textContent = '📱 +91-' + phone;
+  g('inv-addr').textContent  = '📍 ' + addr;
+
+  const tbody = g('inv-rows');
+  tbody.innerHTML = '';
+  cart.forEach(item => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${item.name}<br><small style="opacity:.55;font-size:12px">from ${item.restaurant}</small></td>
+      <td style="text-align:right">${item.qty}</td>
+      <td style="text-align:right">₹${item.price * item.qty}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  g('inv-sub').textContent   = '₹' + sub;
+  g('inv-grand').textContent = '₹' + total;
+
+  // Show success
+  closeCart();
+  g('success-screen').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  window.scrollTo(0, 0);
+
+  // Clear cart & form
+  cart = [];
+  refreshCartUI();
+  g('f-name').value = '';
+  g('f-phone').value = '';
+  g('f-address').value = '';
+  err.classList.remove('show');
+}
+
+// ── EVENTS ─────────────────────────────────────────────────────
+g('cart-open-btn').addEventListener('click', openCart);
+g('footer-cart-btn').addEventListener('click', e => { e.preventDefault(); openCart(); });
+g('cart-close-btn').addEventListener('click', closeCart);
+g('cart-backdrop').addEventListener('click', e => { if (e.target === g('cart-backdrop')) closeCart(); });
+g('place-order-btn').addEventListener('click', placeOrder);
+g('logo-link').addEventListener('click', () => {
+  g('success-screen').classList.add('hidden');
+  document.body.style.overflow = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+g('back-home-btn').addEventListener('click', () => {
+  g('success-screen').classList.add('hidden');
+  document.body.style.overflow = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ── INIT ───────────────────────────────────────────────────────
+buildRestaurants();
+refreshCartUI();
+</script>
+</body>
+</html>
